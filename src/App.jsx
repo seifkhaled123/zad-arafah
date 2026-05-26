@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 
 import Home from './pages/Home.jsx';
 import CounterList from './pages/CounterList.jsx';
@@ -119,6 +120,7 @@ export default function App() {
           </DuaProvider>
         </DhikrProvider>
       </InstallProvider>
+      <Analytics />
     </BrowserRouter>
   );
 }

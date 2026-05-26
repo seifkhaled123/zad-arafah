@@ -4,24 +4,55 @@ import { markActive } from '../services/notifications.js';
 
 const Ctx = createContext(null);
 
+const DEFAULT_CATEGORY = 'من جوامع دعاء النبي ﷺ';
+
 export function DuaProvider({ children }) {
-  const [data, setData] = useState({ title: '', intro: '', duas: [] });
+  const [data, setData] = useState({ title: '', intro: '', duas: [], categories: [] });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [readIds, setReadIds] = useState(() => read(KEYS.duasRead, []));
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/data/duas.json')
-      .then((r) => {
-        if (!r.ok) throw new Error('fetch_failed');
+
+    Promise.all([
+      fetch('/data/duas.json').then((r) => {
+        if (!r.ok) throw new Error('duas_fetch_failed');
         return r.json();
-      })
-      .then((d) => {
-        if (!cancelled) {
-          setData(d);
-          setLoading(false);
+      }),
+      fetch('/data/duas2.json')
+        .then((r) => (r.ok ? r.json() : { duas: [] }))
+        .catch(() => ({ duas: [] })),
+    ])
+      .then(([base, extra]) => {
+        if (cancelled) return;
+
+        const baseDuas = (base.duas || []).map((d) => ({
+          ...d,
+          category: d.category || DEFAULT_CATEGORY,
+        }));
+        const extraDuas = (extra.duas || []).map((d) => ({
+          ...d,
+          category: d.category || DEFAULT_CATEGORY,
+        }));
+        const allDuas = [...baseDuas, ...extraDuas];
+
+        const categories = [];
+        const seen = new Set();
+        for (const d of allDuas) {
+          if (!seen.has(d.category)) {
+            seen.add(d.category);
+            categories.push(d.category);
+          }
         }
+
+        setData({
+          title: base.title || 'الأدعية',
+          intro: base.intro || '',
+          duas: allDuas,
+          categories,
+        });
+        setLoading(false);
       })
       .catch((e) => {
         if (!cancelled) {
@@ -29,6 +60,7 @@ export function DuaProvider({ children }) {
           setLoading(false);
         }
       });
+
     return () => {
       cancelled = true;
     };

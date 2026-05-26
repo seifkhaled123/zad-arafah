@@ -11,6 +11,7 @@ export default defineConfig({
         'icons/icon.svg',
         'icons/apple-touch-icon.png',
         'data/duas.json',
+        'data/duas2.json',
       ],
       manifest: {
         name: 'زاد عرفة',

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#1C5C44"/>
+      <stop offset="100%" stop-color="#0E3D2E"/>
+    </radialGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#E5C57A" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#C9A24B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C57A"/>
+      <stop offset="100%" stop-color="#B58A35"/>
+    </linearGradient>
+    <mask id="crescent">
+      <rect width="512" height="512" fill="black"/>
+      <circle cx="256" cy="256" r="90" fill="white"/>
+      <circle cx="288" cy="238" r="78" fill="black"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="130" fill="url(#moonGlow)"/>
+  <rect width="512" height="512" fill="url(#gold)" mask="url(#crescent)"/>
+</svg>
